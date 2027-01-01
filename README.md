@@ -1,6 +1,6 @@
 # Cram 桌面控制台
 
-一个用 **AutoHotkey v2** 编写的原生 Windows 图形界面，为 [lukr54/cram](https://github.com/lukr54/cram) **2.0.2（x86_64-pc-windows-gnu）** 的命令行程序提供完整操作入口。当前版本 v1.1。
+一个用 **AutoHotkey v2** 编写的原生 Windows 图形界面，为 [lukr54/cram](https://github.com/lukr54/cram) **2.0.2（x86_64-pc-windows-gnu）** 的命令行程序提供完整操作入口。当前版本 v1.2。
 
 ![Cram 桌面控制台主界面](screenshot.png)
 
@@ -120,11 +120,12 @@ Ahk2Exe.exe /in .\CramGUI.ahk /out .\CramGUI.exe `
 .\CramGUI.exe --self-test "$env:TEMP\cramgui-selftest.txt"
 ```
 
-报告会写入指定文件；退出码 0 表示全部通过，1 表示存在失败。当前版本的自检结果为 **147 / 147 通过**，包括：
+报告会写入指定文件；退出码 0 表示全部通过，1 表示存在失败。当前版本的自检结果为 **149 / 149 通过**，包括：
 
 - 17 个页面与全部主要选项的组合、参数顺序、校验失败场景；
 - 参数掩码、Windows argv 引号转义；
 - 页面显示/隐藏、按钮联动与互斥状态；
+- 所有“浏览…”按钮的事件回调兼容性（回归修复 `Too many parameters passed to function`），验证路径选择器返回的路径会写回对应输入框；
 - 带中文、空格和引号的程序目录校验、程序旁 `CramGUI.ini` 的写入与读回、旧后端保留、配置重新解析；
 - 真实启动 `cram.exe --version` 并捕获退出码/UTF-8 输出；
 - 将整套 cram 二进制复制到含中文和空格的目录，从该目录真实启动并检查版本；
@@ -145,7 +146,7 @@ Ahk2Exe.exe /in .\CramGUI.ahk /out .\CramGUI.exe `
 | `selftest-report.txt` | 随包版本的自检报告 |
 | `CramGUI.ini` | 本地配置文件（首次选择/应用后端目录后生成，UTF-8） |
 
-`CramGUI.exe` 的 SHA-256：`3300C1E56452B386C4AB58425817A18CF04B1F713D2259E16D98259CB0CE920A`
+`CramGUI.exe` 的 SHA-256：`A07C72F8FC50B7FE0DD09DE331D31DC39A0B888C461CF45464D75F4FEF14A35B`
 
 ## 验证环境
 

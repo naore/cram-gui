@@ -7,7 +7,7 @@ Persistent
 ; Arguments are passed directly to cram.exe as an argv array (never through cmd.exe).
 
 global APP_NAME := "Cram 桌面控制台"
-global APP_VERSION := "1.1"
+global APP_VERSION := "1.2"
 global TARGET_CRAM_VERSION := "2.0.2"
 
 if (A_Args.Length >= 1 && A_Args[1] = "--self-test")
@@ -577,7 +577,7 @@ class CramGuiApp {
     AddFileField(pg, key, label, x, y, editW := 474, mode := "open", buttonText := "浏览…") {
         this.AddLabel(pg, label, x, y)
         edit := this.AddEdit(pg, key, x, y + 21, editW)
-        btn := this.AddButton(pg, buttonText, x + editW + 6, y + 21, 78, 23, ObjBindMethod(this, "BrowseFor", edit, mode))
+        btn := this.AddButton(pg, buttonText, x + editW + 6, y + 21, 78, 23, this.CreateBrowseHandler(edit, mode))
         pg.ctl[key "_browse"] := btn
         return edit
     }
@@ -593,7 +593,21 @@ class CramGuiApp {
         this.RefreshPreview()
     }
 
-    BrowseFor(editCtrl, mode) {
+    CreateBrowseHandler(editCtrl, mode, picker := "") {
+        ; The native Click event passes its own arguments after the bound ones.
+        ; This variadic wrapper keeps the handler valid for both Button events and direct tests.
+        return ((*) => this.BrowseAndSet(editCtrl, mode, picker))
+    }
+
+    BrowseAndSet(editCtrl, mode, picker := "") {
+        p := IsObject(picker) ? picker.Call() : this.PickPathForMode(mode)
+        if p {
+            editCtrl.Value := p
+            this.RefreshPreview()
+        }
+    }
+
+    PickPathForMode(mode) {
         p := ""
         if (mode = "folder") {
             p := FileSelect("D", , "选择文件夹")
@@ -608,10 +622,7 @@ class CramGuiApp {
         } else {
             p := FileSelect(3, , "选择文件", "所有文件 (*.*)")
         }
-        if p {
-            editCtrl.Value := p
-            this.RefreshPreview()
-        }
+        return p
     }
 
     AppendPaths(editCtrl, paths) {
@@ -2490,6 +2501,17 @@ class CramGuiApp {
             CramGuiApp.CheckValue(results, "argv：空格", app.QuoteArg("a b"), '"a b"')
             CramGuiApp.CheckValue(results, "argv：尾随反斜杠", app.QuoteArg("C:\Program Files\"), '"C:\Program Files\\"')
             CramGuiApp.CheckValue(results, "argv：内嵌双引号", app.QuoteArg('a"b'), '"a\"b"')
+
+            ; ---- browse-button regression: Click supplies two event arguments after the handler's bound data.
+            browseEdit := app.pages["extract"].ctl["dest"]
+            browseResult := testRoot "\browse result 中文 空格.txt"
+            browseHandler := app.CreateBrowseHandler(browseEdit, "open", (*) => browseResult)
+            browseError := ""
+            try browseHandler.Call("dummy GuiControl", "dummy Info")
+            catch Error as e
+                browseError := e.Message
+            CramGuiApp.CheckValue(results, "浏览：按钮回调可接受事件参数（回归）", browseError, "")
+            CramGuiApp.CheckValue(results, "浏览：按钮回调将所选路径写回输入框", browseEdit.Value, browseResult)
 
             ; ---- dynamic UI states
             app.SelectPage("mount")

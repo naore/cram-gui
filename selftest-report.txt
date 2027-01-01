@@ -1,0 +1,153 @@
+﻿Cram 桌面控制台 1.2 自检
+cram 2.0.2 · AutoHotkey 2.0.36
+结果：149 通过，0 失败，合计 149 项
+
+[PASS] 页面总数为 17
+[PASS] 导航条目总数为 17
+[PASS] 后端 cram.exe 已定位
+[PASS] 切换页面后旧页面控件全部隐藏
+[PASS] 去重页控件数量非零
+[PASS] 压缩级别映射 1
+[PASS] 压缩级别映射 2
+[PASS] 压缩级别映射 3
+[PASS] 压缩级别映射 4
+[PASS] 压缩级别映射 5
+[PASS] JPEG 映射 1
+[PASS] JPEG 映射 2
+[PASS] JPEG 映射 3
+[PASS] Solid 映射 1
+[PASS] Solid 映射 2
+[PASS] Solid 映射 3
+[PASS] 创建：全部常用选项
+[PASS] 创建：基本 ZIP
+[PASS] 创建：已有目标且未勾选覆写
+[PASS] 创建：隐藏文件名但无密码
+[PASS] 创建：输入路径不存在
+[PASS] 创建：不可写格式
+[PASS] 解压：目标、密码与 skip
+[PASS] 解压：全部默认
+[PASS] 解压：归档不存在
+[PASS] 列表：带密码
+[PASS] 完整性校验：无密码
+[PASS] 转换：全部常用选项
+[PASS] 转换：全部默认
+[PASS] 转换：源与目标相同
+[PASS] 下载：镜像发现、自动连接、校验、解压
+[PASS] 下载：两个镜像、默认值
+[PASS] 下载：--discover 用于多个来源
+[PASS] 下载：SHA-256 长度错误
+[PASS] 下载：连接数为 0
+[PASS] 挂载：writable + remember + 密码
+[PASS] 挂载：自检
+[PASS] 挂载：恢复记录
+[PASS] 挂载：列出记录
+[PASS] 挂载：忘记记录
+[PASS] 去重：完全查重 + 回收预览/执行
+[PASS] 去重：默认只报告
+[PASS] 去重：JSON 扫描
+[PASS] 去重：执行回收但没有回收方式
+[PASS] 去重：JSON 与回收参数冲突
+[PASS] 去重：扫描路径不存在
+[PASS] 冗余：创建 12.5%
+[PASS] 冗余：创建使用默认比例
+[PASS] 冗余：校验
+[PASS] 冗余：修复到新文件
+[PASS] 冗余：原地修复
+[PASS] 冗余：比例小于 1
+[PASS] 冗余：比例大于 100
+[PASS] 签名：私钥
+[PASS] 验签：固定公钥
+[PASS] 验签：不固定公钥
+[PASS] 验签：公钥格式错误
+[PASS] 密钥：生成新密钥
+[PASS] 密钥：拒绝覆盖已有文件
+[PASS] 自解压：基本命令
+[PASS] 自解压：覆写
+[PASS] 自解压：输入不是 cram
+[PASS] 右键菜单：status
+[PASS] 右键菜单：install
+[PASS] 右键菜单：uninstall
+[PASS] 更新：仅检查
+[PASS] 更新：安装最新
+[PASS] 更新：强制重装
+[PASS] 诊断：status
+[PASS] 诊断：on
+[PASS] 诊断：off
+[PASS] 诊断：report
+[PASS] 诊断：where
+[PASS] 诊断：报告含完整路径
+[PASS] 关于：版本命令
+[PASS] 全局：未勾选时不留额外参数
+[PASS] 全局：--diag-report + --full-paths
+[PASS] 全局：勾选诊断时路径选项可用
+[PASS] 全局：挂载页禁用运行诊断
+[PASS] 全局：切到不支持页面后清空诊断选项
+[PASS] 全局：挂载命令不附加诊断
+[PASS] 全局：关于页禁用诊断
+[PASS] 全局：关于页不带诊断
+[PASS] 日志掩码：-p 与 --encrypt
+[PASS] 掩码不修改原始参数
+[PASS] argv：普通参数
+[PASS] argv：空参数
+[PASS] argv：空格
+[PASS] argv：尾随反斜杠
+[PASS] argv：内嵌双引号
+[PASS] 浏览：按钮回调可接受事件参数（回归）
+[PASS] 浏览：按钮回调将所选路径写回输入框
+[PASS] 挂载界面：忘记模式禁用归档框
+[PASS] 挂载界面：忘记模式启用目录框
+[PASS] 挂载界面：挂载模式启用归档框
+[PASS] 去重界面：JSON 清空回收选项
+[PASS] 去重界面：JSON 禁用回收选项
+[PASS] 去重界面：相似图片启用距离
+[PASS] 恢复界面：原地修复禁用输出框
+[PASS] 恢复界面：创建模式启用比例
+[PASS] 恢复界面：创建模式禁用原地修复
+[PASS] 诊断界面：非报告模式禁用完整路径
+[PASS] 诊断界面：报告模式启用完整路径
+[PASS] 预览：密码不出现在界面
+[PASS] 预览：密码显示为圆点
+[PASS] 页面元数据完整：create
+[PASS] 页面元数据完整：extract
+[PASS] 页面元数据完整：list
+[PASS] 页面元数据完整：test
+[PASS] 页面元数据完整：convert
+[PASS] 页面元数据完整：download
+[PASS] 页面元数据完整：mount
+[PASS] 页面元数据完整：dedup
+[PASS] 页面元数据完整：recovery
+[PASS] 页面元数据完整：sign
+[PASS] 页面元数据完整：verify
+[PASS] 页面元数据完整：keygen
+[PASS] 页面元数据完整：sfx
+[PASS] 页面元数据完整：shell
+[PASS] 页面元数据完整：update
+[PASS] 页面元数据完整：diag
+[PASS] 页面元数据完整：about
+[PASS] 配置：正式配置为程序旁的 CramGUI.ini
+[PASS] 配置：自检使用独立临时配置文件
+[PASS] 后端目录：带中文和空格的测试后端副本存在
+[PASS] 后端目录：缺少 cram.exe 的目录被拒绝
+[PASS] 后端目录：应用失败后保留旧后端
+[PASS] 后端目录：带中文、空格和引号的输入可应用
+[PASS] 后端目录：选用目录中的 cram.exe
+[PASS] 后端目录：目录框回显为不带引号的路径
+[PASS] 后端目录：本地配置文件已建立
+[PASS] 后端目录：从 UTF-8 配置读回中文和空格
+[PASS] 后端目录：重新读取配置得到所选 cram.exe
+[PASS] 后端目录：新目录组件检查正常
+[PASS] 实际进程：--version 在超时前结束
+[PASS] 实际进程：退出码为 0
+[PASS] 实际进程：捕获到版本输出
+[PASS] 实际进程：状态显示完成
+[PASS] 实际进程：从含中文和空格的目录成功启动
+[PASS] 实际往返：创建在超时前结束
+[PASS] 实际往返：创建退出码为 0
+[PASS] 实际往返：归档文件已生成
+[PASS] 实际往返：密码未进入日志
+[PASS] 实际往返：列表在超时前结束
+[PASS] 实际往返：列表退出码为 0
+[PASS] 实际往返：列表输出包含成员名
+[PASS] 实际往返：解压在超时前结束
+[PASS] 实际往返：解压退出码为 0
+[PASS] 实际往返：文件已还原
